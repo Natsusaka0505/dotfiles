@@ -5,7 +5,7 @@ alias ..="cd .."
 alias ...="cd ../.."
 alias ~="cd ~"
 alias desk="cd ~/Desktop"
-alias dev="cd ~/Desktop/dev"
+alias dev="cd ~/Developments"
 
 # ── ls 替換為 eza ──────────────────────────────────
 alias ls="eza --icons"

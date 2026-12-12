@@ -3,3 +3,8 @@
 # 從 dotfiles repo 被讀取。
 
 export ZDOTDIR="$HOME/dotfiles/shell/zsh"
+
+# Unity CLI（沒安裝時略過）
+if [[ -f "$HOME/.unity/env" ]]; then
+  . "$HOME/.unity/env"
+fi

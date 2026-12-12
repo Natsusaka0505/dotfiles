@@ -97,5 +97,11 @@ if [ -f "$DRACULA_SCHEME" ]; then
 fi
 
 echo ""
+if [ ! -f "$HOME/.gitconfig.local" ]; then
+  echo "⚠️  還沒設定 Git 身分，commit 前請先執行："
+  echo "     git config --file ~/.gitconfig.local user.name  \"你的名字\""
+  echo "     git config --file ~/.gitconfig.local user.email \"你的 email\""
+  echo ""
+fi
 echo "✅ 完成！請重新開啟終端機以套用所有設定。"
 echo "   如需設定 Powerlevel10k，執行：p10k configure"

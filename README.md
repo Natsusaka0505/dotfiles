@@ -1,20 +1,61 @@
 # dotfiles
 
-個人 macOS 開發環境設定。clone 一次、跑一個腳本，還原完整環境。
+個人 macOS 開發環境設定，也可以當作換新 Mac 的參考。clone 一次、跑一個腳本，還原完整環境。
+
+> **不是作者本人？** 請先 fork，看過 `install.sh`、`homebrew/Brewfile`、`macos/defaults.sh` 再執行，並把下面指令裡的 `Natsusaka0505` 換成你的帳號。`install.sh` 會：
+> - 從網路下載並執行 Homebrew 和 Oh My Zsh 的官方安裝腳本
+> - 用 symlink 取代你現有的 `~/.zshenv`、`~/.gitconfig`、`~/.gitignore_global`、`~/.ssh/config`、`~/.config/mise/config.toml`（原檔備份成 `.bak`）
+> - 修改 Finder、Dock、鍵盤等系統偏好
 
 ## 快速開始
 
+> 從舊機搬過來的話，先看[換機前：舊機要準備的](#換機前舊機要準備的)。
+
+### 階段一：內建的「終端機」
+
 ```bash
-git clone git@github.com:yourname/dotfiles.git ~/dotfiles
+# 1. 安裝 Command Line Tools（提供 git）。會跳出視窗，等它裝完再繼續
+xcode-select --install
+
+# 2. 用 HTTPS clone，這時還不需要 SSH 金鑰
+git clone https://github.com/Natsusaka0505/dotfiles.git ~/dotfiles
+
+# 3. 執行安裝。途中要輸入 Mac 密碼，最後在 iTerm2 視窗按 OK 匯入配色
 bash ~/dotfiles/install.sh
 ```
 
-腳本跑完後：
+### 階段二：改開 iTerm2
 
-1. 重開終端機讓 `.zshrc` 生效
-2. `p10k configure` 設定 prompt 主題
-3. `mise trust ~/dotfiles/mise/config.toml` 信任版本管理設定
-4. `mise install` 依預設版本一次裝齊 Node / Python / Go / Java
+```bash
+# 4. 設定 Git 身分（存在 ~/.gitconfig.local，不進 repo）
+git config --file ~/.gitconfig.local user.name  "你的名字"
+git config --file ~/.gitconfig.local user.email "你的 email"
+
+# 5. 設定 prompt 主題
+p10k configure
+
+# 6. 依 mise/config.toml 裝齊 Node / Python / Go / Java
+mise trust ~/dotfiles/mise/config.toml
+mise install
+
+# 7. 登入 GitHub：選 GitHub.com → SSH，依提示產生並上傳金鑰
+gh auth login
+
+# 8. dotfiles 遠端改用 SSH，並測試連線
+git -C ~/dotfiles remote set-url origin git@github.com:Natsusaka0505/dotfiles.git
+ssh -T git@github.com
+```
+
+第 7 步選 SSH 而不是 HTTPS：選 HTTPS 時 `gh` 可能把登入設定寫進 `~/.gitconfig`，而它是連到本 repo 的 symlink，會產生沒預期的修改。
+
+### 階段三：手動收尾
+
+- [ ] iTerm2 `Preferences → Profiles → Colors → Color Presets` 選 Dracula
+- [ ] 登入 1Password / Raycast / Docker Desktop 等 GUI app
+- [ ] 其他 CLI 工具登入：`aws configure` 等
+- [ ] 放回備份的 SSH 私鑰與 `~/.ssh/config.local`，並執行 `chmod 600 <檔案>`
+- [ ] 把新機的公鑰（`~/.ssh/id_ed25519.pub`）加到自己的伺服器。**確認新機登得進去之前，不要清除舊機**
+- [ ] 建立 `~/Developments`（`dev` alias 指向這裡），clone 各專案，複製沒有遠端的專案，放回 `.env` 與資料庫資料
 
 ## 目錄結構
 
@@ -23,7 +64,7 @@ dotfiles/
 ├── shell/zsh/         # .zshenv / .zshrc / .zprofile / aliases.zsh
 ├── git/               # .gitconfig / .gitignore_global
 ├── homebrew/Brewfile  # brew / cask / tap 清單
-├── mise/config.toml   # 統一管 Node / Python / Go / Java / Flutter 版本
+├── mise/config.toml   # 統一管 Node / Python / Go / Java 版本
 ├── ssh/config         # SSH host 設定（不含私鑰）
 ├── macos/defaults.sh  # Finder / Dock / 鍵盤 / 截圖等系統偏好
 ├── iterm2/            # Dracula color scheme（install.sh 自動下載）
@@ -44,57 +85,62 @@ dotfiles/
 
 ## 語言版本管理（mise）
 
-統一用 [mise](https://mise.jdx.dev/) 管 Node / Python / Go / Java / Flutter，取代以前的 nvm + pyenv。
+統一用 [mise](https://mise.jdx.dev/) 管 Node / Python / Go / Java，取代以前的 nvm + pyenv。
 
 **全域預設版本**寫在 `mise/config.toml`（symlink 到 `~/.config/mise/config.toml`），目前是：
 
 | 語言 | 版本 |
 |------|------|
-| Node | `lts` |
+| Node | `26` |
 | Python | `3.12` |
-| Go | `1.22` |
-| Java | `temurin-21` |
-| Flutter | 不設全域（per-project） |
+| Go | `1.27` |
+| Java | `temurin-25`（JDK） |
 
-**每專案覆寫**：在專案 repo 跑 `mise use node@20`，會產生 `.mise.toml`，commit 進該 repo。
+**每專案覆寫**：在專案 repo 跑 `mise use node@20`，會產生 `mise.toml`，commit 進該 repo。
 
-**安裝目錄**：`~/.local/share/mise/installs/<語言>/<版本>/`。`JAVA_HOME` 由 mise 自動設定，`go install` 的 binary 在 `~/go/bin`（已加進 PATH）。
+**安裝目錄**：`~/.local/share/mise/installs/<語言>/<版本>/`。`JAVA_HOME` 由 mise 自動設定，`go install` 的 binary 裝在目前 Go 版本的 `bin/` 裡，換 Go 版本後要重裝。
 
-## 首次使用前的手動調整
+## 換機前：舊機要準備的
 
-- 改 `git/.gitconfig` 的 `[user] name / email` 成自己的
+- [ ] dotfiles 和各專案都 commit 並 push
+- [ ] 找出不能靠 clone 搬的專案（沒有 git，或 `git remote -v` 沒有輸出），先 push 到 GitHub 或手動複製
+- [ ] 備份不在 repo 裡的東西（放 1Password 或加密的外接硬碟）：
+  - 仍會在本機使用的其他 SSH 私鑰（`id_ed25519` 新機會重新產生；只給 CI 用、已存在 GitHub Secrets 的也不用搬）
+  - `~/.ssh/config.local`、`~/.gitconfig.local`、`~/dotfiles/.env.local`（有的話）
+  - 各專案的 `.env`
+  - 本機資料庫匯出檔
+- [ ] 如果還在用 nvm / pyenv：先用 `nvm ls` / `pyenv versions` 抄下舊版本，到新機用 `mise install node@<舊版> python@<舊版>` 安裝
+
+## 私人 SSH 主機
+
+這個 repo 是公開的，伺服器 IP 和帳號不要寫進 `ssh/config`。改放在 `~/.ssh/config.local`，`ssh/config` 會用 `Include` 載入；檔案不存在時會自動略過。
+
+```
+Host my-server
+  HostName <IP 或網域>
+  User <帳號>
+```
+
+## 給其他人使用時
+
+- Git 姓名和 email 設在 `~/.gitconfig.local`（快速開始第 4 步），不要寫進 `git/.gitconfig`
 - 改 `ssh/config` 裡的金鑰檔名（若不是 `id_ed25519`）
+- 把上面指令裡的 GitHub 帳號換成自己的
 
-## 腳本無法自動處理的項目
-
-### 帳號 / 金鑰
-
-- [ ] 產生 SSH 金鑰：`ssh-keygen -t ed25519 -C "you@example.com"`
-- [ ] 公鑰加到 GitHub：`gh ssh-key add ~/.ssh/id_ed25519.pub --title "My MacBook"`
-- [ ] CLI 工具登入：`gh auth login`、`aws configure` 等
-
-### 介面 / GUI
-
-- [ ] 執行 `p10k configure`
-- [ ] 登入 1Password / Raycast / Docker Desktop 等 GUI app
-- [ ] 在 iTerm2 `Preferences → Profiles → Colors → Color Presets` 選 Dracula
-
-### 語言版本
-
-- [ ] `mise trust ~/dotfiles/mise/config.toml`
-- [ ] `mise install` 依設定一次裝齊 Node / Python / Go / Java
-- [ ] 需要 Flutter 時：`mise use -g flutter@stable`（記得 Android Studio / Xcode 要另外裝）
-- [ ] **從舊機器遷移**：先用 `nvm ls` / `pyenv versions` 抄下舊版本 → `mise install node@<舊版> python@<舊版>` → `brew uninstall nvm pyenv && rm -rf ~/.nvm ~/.pyenv`
+**不要 commit**：SSH 私鑰、伺服器 IP 和帳號、`.env`、token。`.gitignore` 已擋掉常見檔名，但 push 前還是要自己看過 `git diff`。
 
 ## 維護
 
-匯出當前 brew 狀態覆蓋 Brewfile：
+更新 Brewfile：匯出目前狀態到暫存檔，比對後手動挑要加的項目。
 
 ```bash
-brew bundle dump --file=~/dotfiles/homebrew/Brewfile --force
+brew bundle dump --force --file="/tmp/Brewfile.new"
+diff "$HOME/dotfiles/homebrew/Brewfile" /tmp/Brewfile.new
 ```
 
-更新全域語言預設版本：直接編輯 `mise/config.toml`，下次新終端機自動生效。
+不要直接覆蓋 `homebrew/Brewfile`：會洗掉註解和分類，也可能寫回已廢棄的 tap（例如 `homebrew/cask-fonts`），讓新機安裝中斷。
+
+更新全域語言預設版本：編輯 `mise/config.toml` 後執行 `mise install`。
 
 新增一個設定檔到版控：把原檔搬進 repo → 在 `install.sh` 加一行 `link`。
 
@@ -106,4 +152,4 @@ brew bundle dump --file=~/dotfiles/homebrew/Brewfile --force
 
 ## 授權
 
-個人使用。
+[MIT](LICENSE)

@@ -20,6 +20,10 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
+# ── 指令歷史 ──────────────────────────────────────
+# 設了 ZDOTDIR 後 macOS 預設會把歷史存進 repo 資料夾，改回家目錄以免誤 commit
+HISTFILE="$HOME/.zsh_history"
+
 # ── Powerlevel10k ────────────────────────────────
 [[ -f $ZDOTDIR/.p10k.zsh ]] && source $ZDOTDIR/.p10k.zsh
 
@@ -31,7 +35,7 @@ export PATH="/opt/homebrew/bin:$PATH"
 export PATH="$HOME/go/bin:$PATH"
 
 # ── 語言版本管理（mise）────────────────────────────
-# 統一管 Node / Python / Go / Java / Flutter
+# 統一管 Node / Python / Go / Java
 eval "$(mise activate zsh)"
 
 # ── Aliases ──────────────────────────────────────

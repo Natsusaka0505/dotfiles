@@ -1,6 +1,6 @@
 # ~/dotfiles/homebrew/Brewfile
 # 使用方式：brew bundle --file=~/dotfiles/homebrew/Brewfile
-# 匯出目前狀態：brew bundle dump --file=~/dotfiles/homebrew/Brewfile --force
+# 新增套件：直接編輯這個檔案。不要用 brew bundle dump 覆蓋（見 README「維護」）
 
 # ── 基礎工具 ──────────────────────────────────────
 brew "git"
@@ -18,7 +18,7 @@ brew "ripgrep"         # 更快的 grep（rg）
 brew "fd"              # 更快的 find
 
 # ── 語言版本管理 ──────────────────────────────────
-brew "mise"            # 統一管 Node / Python / Go / Java / Flutter
+brew "mise"            # 統一管 Node / Python / Go / Java
 
 # ── 開發工具 ──────────────────────────────────────
 brew "docker"
@@ -34,6 +34,5 @@ cask "tableplus"
 cask "1password"
 
 # ── 字體 ──────────────────────────────────────────
-tap "homebrew/cask-fonts"
 cask "font-meslo-lg-nerd-font"
 cask "font-jetbrains-mono-nerd-font"

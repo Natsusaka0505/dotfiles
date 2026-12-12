@@ -2,6 +2,9 @@
 # 注意：這個檔案只含 SSH client 行為設定，不含私鑰。可以安全 commit。
 # 私鑰（id_ed25519 等）絕對不要放進 repo。
 
+# 私人主機（IP、帳號）放在 ~/.ssh/config.local，不進 repo。檔案不存在時會自動略過。
+Include ~/.ssh/config.local
+
 Host *
   AddKeysToAgent yes
   UseKeychain yes

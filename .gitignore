@@ -17,3 +17,17 @@ shell/zsh/.p10k.zsh
 
 .zcompdump*
 .zsh_history
+.zsh_sessions/
+
+# 本機專用的值與密鑰，絕對不進 repo
+.env
+.env.*
+!.env.example
+.gitconfig.local
+id_*
+*.pem
+*.key
+known_hosts*
+# ssh/ 只允許 config，其他一律忽略
+ssh/*
+!ssh/config

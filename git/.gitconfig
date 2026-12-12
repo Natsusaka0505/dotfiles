@@ -1,9 +1,12 @@
 # ~/dotfiles/git/.gitconfig
-# TODO: 換到新機器時把 [user] 的 name / email 改成自己的。
+# 姓名和 email 放在 ~/.gitconfig.local，不進 repo（設定方式見 README）。
+
+[include]
+  path = ~/.gitconfig.local
 
 [user]
-  name  = Natsusaka
-  email = 64054637+Natsusaka0505@users.noreply.github.com
+  # 沒設定身分時讓 commit 直接失敗，避免 git 自動用主機名稱猜一個
+  useConfigOnly = true
 
 [core]
   editor     = code --wait
