@@ -35,8 +35,10 @@ defaults write NSGlobalDomain InitialKeyRepeat -int 15
 defaults write com.apple.screencapture disable-shadow -bool true
 
 # ── 追蹤板 ───────────────────────────────────────
-# 開啟輕點即點擊
+# 開啟「輕觸來點按」。內建和藍牙觸控板是分開的設定，兩個都要寫，登出再登入後生效
+defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
+defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 
 # ── Safari（開發用）──────────────────────────────
 # 顯示完整 URL

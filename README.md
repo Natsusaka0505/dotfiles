@@ -26,12 +26,14 @@ bash ~/dotfiles/install.sh
 
 ### 階段二：改開 iTerm2
 
+第一次打開 iTerm2 時，Powerlevel10k 設定精靈會自動跳出來。先按 `q` 離開，照 [iTerm2 字體](#iterm2-字體) 設好字體（不然圖示會變亂碼），再從第 4 步開始。
+
 ```bash
 # 4. 設定 Git 身分（存在 ~/.gitconfig.local，不進 repo）
 git config --file ~/.gitconfig.local user.name  "你的名字"
 git config --file ~/.gitconfig.local user.email "你的 email"
 
-# 5. 設定 prompt 主題。先設好字體（見下方「iTerm2 字體」），不然圖示會變亂碼
+# 5. 設定 prompt 主題
 p10k configure
 
 # 6. 依 mise/config.toml 裝齊 Node / Python / Go / Java
@@ -62,7 +64,6 @@ brew install --cask font-jetbrains-mono-nerd-font
 
 - [ ] iTerm2 `Preferences → Profiles → Colors → Color Presets` 選 Dracula
 - [ ] 登入 1Password / Raycast / Docker Desktop 等 GUI app
-- [ ] 其他 CLI 工具登入：`aws configure` 等
 - [ ] 放回備份的 SSH 私鑰與 `~/.ssh/config.local`，並執行 `chmod 600 <檔案>`
 - [ ] 把新機的公鑰（`~/.ssh/id_ed25519.pub`）加到自己的伺服器。**確認新機登得進去之前，不要清除舊機**
 - [ ] 建立 `~/Developments`（`dev` alias 指向這裡），clone 各專案，複製沒有遠端的專案，放回 `.env` 與資料庫資料
