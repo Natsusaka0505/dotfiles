@@ -31,7 +31,7 @@ bash ~/dotfiles/install.sh
 git config --file ~/.gitconfig.local user.name  "你的名字"
 git config --file ~/.gitconfig.local user.email "你的 email"
 
-# 5. 設定 prompt 主題
+# 5. 設定 prompt 主題。先設好字體（見下方「iTerm2 字體」），不然圖示會變亂碼
 p10k configure
 
 # 6. 依 mise/config.toml 裝齊 Node / Python / Go / Java
@@ -47,6 +47,16 @@ ssh -T git@github.com
 ```
 
 第 7 步選 SSH 而不是 HTTPS：選 HTTPS 時 `gh` 可能把登入設定寫進 `~/.gitconfig`，而它是連到本 repo 的 symlink，會產生沒預期的修改。
+
+#### iTerm2 字體
+
+prompt 和 `eza` 的圖示需要 Nerd Font。`install.sh` 已經透過 Brewfile 裝好 JetBrainsMono Nerd Font，要單獨安裝時執行：
+
+```bash
+brew install --cask font-jetbrains-mono-nerd-font
+```
+
+接著到 iTerm2 `Preferences → Profiles → Text → Font` 選 `JetBrainsMono NFM`，大小 15。`p10k configure` 如果問要不要安裝 Meslo Nerd Font，選 `n`，否則字體會被換成 Meslo。
 
 ### 階段三：手動收尾
 
@@ -67,7 +77,7 @@ dotfiles/
 ├── mise/config.toml   # 統一管 Node / Python / Go / Java 版本
 ├── ssh/config         # SSH host 設定（不含私鑰）
 ├── macos/defaults.sh  # Finder / Dock / 鍵盤 / 截圖等系統偏好
-├── iterm2/            # Dracula color scheme（install.sh 自動下載）
+├── iterm2/            # Dracula color scheme（install.sh 自動匯入）
 ├── install.sh         # 主安裝腳本
 └── README.md
 ```
@@ -81,7 +91,7 @@ dotfiles/
    - 含 `~/.config/mise/config.toml`
 5. 跑 `macos/defaults.sh` 套系統偏好
 6. 裝 fzf shell 整合
-7. 下載並匯入 Dracula iTerm2 配色
+7. 匯入 repo 內的 Dracula iTerm2 配色（檔案不見時才重新下載）
 
 ## 語言版本管理（mise）
 

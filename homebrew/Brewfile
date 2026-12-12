@@ -21,7 +21,6 @@ brew "fd"              # 更快的 find
 brew "mise"            # 統一管 Node / Python / Go / Java
 
 # ── 開發工具 ──────────────────────────────────────
-brew "docker"
 brew "gh"              # GitHub CLI
 
 # ── GUI 應用程式（Cask）──────────────────────────
@@ -29,7 +28,7 @@ cask "iterm2"
 cask "visual-studio-code"
 cask "rectangle"
 cask "raycast"
-cask "docker"
+cask "docker-desktop"  # 內含 docker CLI，不用另外裝 formula
 cask "tableplus"
 cask "1password"
 
